@@ -1,0 +1,16 @@
+services:
+  diarize-gpu:
+    extends:
+      file: compose.yaml
+      service: diarize
+    build:
+      context: ./docker
+      dockerfile: Dockerfile.gpu
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+

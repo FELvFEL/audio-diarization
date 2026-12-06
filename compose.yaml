@@ -1,0 +1,8 @@
+services:
+  diarize:
+    build: ./docker
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./input:/input:ro
+      - ./content/diarization_json_files/docker:/output
